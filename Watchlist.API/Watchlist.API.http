@@ -1,0 +1,16 @@
+@host = https://localhost:7117
+
+### Search TMDb
+GET {{host}}/api/watchlist/search?q=inception
+
+### Add (use TMDb id; 603 = The Matrix)
+POST {{host}}/api/watchlist
+Content-Type: application/json
+
+{ "userId": "demo", "imdbId": "603" }
+
+### List
+GET {{host}}/api/watchlist/demo
+
+### Mark watched (adjust id if needed)
+PUT {{host}}/api/watchlist/1/watched
