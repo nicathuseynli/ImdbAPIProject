@@ -1,0 +1,41 @@
+# .NET Build
+bin/
+obj/
+*.dll
+*.exe
+*.app
+*.pdb
+
+# User-specific files
+*.user
+*.suo
+
+# VS Code and Visual Studio
+.vscode/
+.vs/
+
+# Environment files
+*.env
+appsettings.Development.json
+
+# Logs
+*.log
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Rider
+.idea/
+
+# Test Results
+TestResults/
+
+# NCrunch
+*.ncrunch*
+.*crunch*.local.xml
+
+# Others
+*.swp
+*.bak
+*.tmp
