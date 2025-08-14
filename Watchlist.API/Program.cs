@@ -23,10 +23,6 @@ builder.Services.AddHttpClient<ITmdbClient, TmdbClient>(client =>
     client.BaseAddress = new Uri(baseUrl);
 });
 
-// Email + Offer services
-builder.Services.AddScoped<IEmailService, SmtpEmailService>();
-builder.Services.AddScoped<IOfferService, OfferService>();
-
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())

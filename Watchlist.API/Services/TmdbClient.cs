@@ -32,8 +32,9 @@ namespace Watchlist.API.Services
 
         public async Task<MovieDetails?> GetMovieDetailsAsync(int movieId, CancellationToken ct = default)
         {
-            var url = $"movie/{movieId}?api_key={_apiKey}";
-            return await _http.GetFromJsonAsync<MovieDetails>(url, ct);
+            var url = $"https://api.themoviedb.org/3/movie/{movieId}?api_key={_apiKey}"; // burda base url yoxdur, http//www.someapi/....
+            var result = await _http.GetFromJsonAsync<MovieDetails>(url, ct);
+            return result;
         }
 
         public string? BuildPosterUrl(string? posterPath, int width = 500)
