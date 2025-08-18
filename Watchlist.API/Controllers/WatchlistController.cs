@@ -20,7 +20,7 @@ namespace Watchlist.API.Controllers
             _tmdb = tmdb;
         }
 
-        [HttpGet("search")]
+        [HttpGet("search")]//sorgu sonrasi list halinda filmi gosterir o ada uygun.API'a axtaris sorgusu gonderir
         public async Task<ActionResult<IReadOnlyList<SearchResult>>> Search([FromQuery] string q, CancellationToken ct)
         {
             if (string.IsNullOrWhiteSpace(q)) return BadRequest("Query is required");
@@ -28,15 +28,15 @@ namespace Watchlist.API.Controllers
             return Ok(items);
         }
 
-        [HttpPost]
+        [HttpPost]//Film elave olunabilir
         public async Task<ActionResult<WatchlistItemResponse>> Add([FromBody] AddWatchlistItemRequest req, CancellationToken ct)
         {
             if (!int.TryParse(req.ImdbId, out var movieId))
                 return BadRequest("For now, ImdbId should be the numeric TMDb movie id.");
-
+            //TMDb filmin melumatlarini cekir
             var details = await _tmdb.GetMovieDetailsAsync(movieId, ct);
             if (details is null) return NotFound("Movie not found on TMDb.");
-
+            //posterin linkinni duzeldir
             var posterUrl = _tmdb.BuildPosterUrl(details.poster_path) ?? "";
 
             var entity = new WatchlistItem
@@ -56,9 +56,10 @@ namespace Watchlist.API.Controllers
                 new WatchlistItemResponse(entity.Id, entity.UserId, entity.ImdbId, entity.Title, entity.PosterUrl, entity.IsWatched, entity.AddedDate));
         }
 
-        [HttpGet("{userId}")]
+        [HttpGet("{userId}")]//izlenilen kinolari gormek
         public async Task<ActionResult<IReadOnlyList<WatchlistItemResponse>>> GetAll([FromRoute] string userId, CancellationToken ct)
         {
+            //izlemesiyahisini istifadecinin id'ne gore cekir
             var items = await _db.WatchlistItems.AsNoTracking()
                 .Where(w => w.UserId == userId)
                 .OrderByDescending(w => w.AddedDate)

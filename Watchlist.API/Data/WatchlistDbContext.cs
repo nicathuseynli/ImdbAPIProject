@@ -26,11 +26,11 @@ namespace Watchlist.API.Data
                 e.Property(w => w.Rating); 
                 e.Property(w => w.IsWatched).HasDefaultValue(false);
                 e.Property(w => w.AddedDate)
-                    .HasDefaultValueSql("NOW()")
+                    .HasDefaultValueSql("NOW()") //tarix avtomatik saxlanilir
                     .ValueGeneratedOnAdd();
                 e.Property(w => w.LastOfferedAt);
 
-                e.HasIndex(w => new { w.UserId, w.ImdbId }).IsUnique(); // prevent duplicates per user
+                e.HasIndex(w => new { w.UserId, w.ImdbId }).IsUnique(); // eyni userin eyni filmi yaranmasinin qarsini alir
             });
         }
     }
