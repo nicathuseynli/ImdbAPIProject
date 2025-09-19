@@ -1,0 +1,86 @@
+2025-09-19 14:39:53.644 +04:00 [INF] HTTP GET /api/Watchlist/12 responded 401 in 43.8815 ms
+2025-09-19 14:40:06.604 +04:00 [ERR] Unhandled exception: The AuthorizationPolicy named: 'CanWriteWatchlist' was not found.
+System.InvalidOperationException: The AuthorizationPolicy named: 'CanWriteWatchlist' was not found.
+   at Microsoft.AspNetCore.Authorization.AuthorizationPolicy.CombineAsync(IAuthorizationPolicyProvider policyProvider, IEnumerable`1 authorizeData, IEnumerable`1 policies)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Watchlist.API.Middleware.ErrorHandlingMiddleware.Invoke(HttpContext context) in C:\Users\user\source\repos\Watchlist.API\Watchlist.API\Middleware\ErrorHandlingMiddleware.cs:line 21
+2025-09-19 14:40:06.638 +04:00 [ERR] HTTP POST /api/Watchlist responded 500 in 51.9971 ms
+2025-09-19 14:58:14.966 +04:00 [INF] HTTP POST /api/Auth/login responded 415 in 161.9056 ms
+2025-09-19 14:59:02.407 +04:00 [INF] HTTP GET /api/Watchlist/movie/12 responded 401 in 5.9133 ms
+2025-09-19 15:21:59.594 +04:00 [INF] HTTP POST /api/Auth/login responded 200 in 87.8973 ms
+2025-09-19 15:22:32.058 +04:00 [ERR] Unhandled exception: The AuthorizationPolicy named: 'ReadOnly' was not found.
+System.InvalidOperationException: The AuthorizationPolicy named: 'ReadOnly' was not found.
+   at Microsoft.AspNetCore.Authorization.AuthorizationPolicy.CombineAsync(IAuthorizationPolicyProvider policyProvider, IEnumerable`1 authorizeData, IEnumerable`1 policies)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Watchlist.API.Middleware.ErrorHandlingMiddleware.Invoke(HttpContext context) in C:\Users\user\source\repos\Watchlist.API\Watchlist.API\Middleware\ErrorHandlingMiddleware.cs:line 21
+2025-09-19 15:22:32.077 +04:00 [ERR] HTTP GET /api/Watchlist/12 responded 500 in 25.4596 ms
+2025-09-19 15:22:40.473 +04:00 [ERR] Unhandled exception: The AuthorizationPolicy named: 'WriteOnly' was not found.
+System.InvalidOperationException: The AuthorizationPolicy named: 'WriteOnly' was not found.
+   at Microsoft.AspNetCore.Authorization.AuthorizationPolicy.CombineAsync(IAuthorizationPolicyProvider policyProvider, IEnumerable`1 authorizeData, IEnumerable`1 policies)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Watchlist.API.Middleware.ErrorHandlingMiddleware.Invoke(HttpContext context) in C:\Users\user\source\repos\Watchlist.API\Watchlist.API\Middleware\ErrorHandlingMiddleware.cs:line 21
+2025-09-19 15:22:40.474 +04:00 [ERR] HTTP POST /api/Watchlist responded 500 in 2.7857 ms
+2025-09-19 15:26:09.373 +04:00 [INF] HTTP POST /api/Auth/login responded 200 in 75.1812 ms
+2025-09-19 15:26:15.100 +04:00 [INF] HTTP GET /api/Watchlist/12 responded 401 in 6.5145 ms
+2025-09-19 15:30:19.148 +04:00 [INF] HTTP POST /api/Auth/login responded 200 in 72.8067 ms
+2025-09-19 15:30:28.313 +04:00 [INF] HTTP GET /api/Watchlist/12 responded 401 in 10.8559 ms
+2025-09-19 15:30:44.263 +04:00 [INF] HTTP POST /api/Watchlist responded 401 in 2.3851 ms
+2025-09-19 15:35:29.677 +04:00 [INF] HTTP POST /api/Auth/login responded 200 in 69.8081 ms
+2025-09-19 15:35:49.887 +04:00 [INF] HTTP POST /api/Auth/login responded 200 in 2.6817 ms
+2025-09-19 15:36:25.016 +04:00 [INF] HTTP GET /api/Watchlist/12 responded 401 in 7.1291 ms
+2025-09-19 15:36:49.048 +04:00 [INF] HTTP GET /api/Watchlist/12/2 responded 401 in 1.4939 ms
+2025-09-19 15:38:30.619 +04:00 [INF] HTTP POST /api/Auth/login responded 200 in 71.6143 ms
+2025-09-19 15:39:05.425 +04:00 [INF] HTTP POST /api/Auth/login responded 200 in 36.8085 ms
+2025-09-19 15:39:09.782 +04:00 [INF] HTTP GET /api/Watchlist/12 responded 401 in 9.9329 ms
+2025-09-19 15:39:19.270 +04:00 [INF] HTTP POST /api/Watchlist responded 401 in 1.6523 ms
+2025-09-19 15:39:45.027 +04:00 [INF] HTTP POST /api/Auth/login responded 200 in 3.1772 ms
+2025-09-19 15:39:55.710 +04:00 [INF] HTTP GET /api/Watchlist/12 responded 401 in 11.1497 ms
+2025-09-19 15:55:49.018 +04:00 [INF] HTTP GET /api/Auth/me responded 401 in 19.4861 ms
+2025-09-19 15:56:17.165 +04:00 [INF] HTTP POST /api/Auth/login responded 200 in 62.4678 ms
+2025-09-19 15:56:24.939 +04:00 [INF] HTTP GET /api/Watchlist/5 responded 401 in 2.8993 ms
+2025-09-19 16:19:48.051 +04:00 [INF] HTTP POST /api/Auth/login responded 200 in 72.1619 ms
+2025-09-19 16:19:53.179 +04:00 [INF] HTTP GET /api/Watchlist/12 responded 401 in 6.2916 ms
+2025-09-19 16:39:20.440 +04:00 [ERR] Unhandled exception: Unable to resolve service for type 'IWatchlistRepository' while attempting to activate 'Watchlist.API.Controllers.WatchlistController'.
+System.InvalidOperationException: Unable to resolve service for type 'IWatchlistRepository' while attempting to activate 'Watchlist.API.Controllers.WatchlistController'.
+   at Microsoft.Extensions.DependencyInjection.ActivatorUtilities.ThrowHelperUnableToResolveService(Type type, Type requiredBy)
+   at lambda_method11(Closure, IServiceProvider, Object[])
+   at Microsoft.AspNetCore.Mvc.Controllers.ControllerFactoryProvider.<>c__DisplayClass6_0.<CreateControllerFactory>g__CreateController|0(ControllerContext controllerContext)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Watchlist.API.Middleware.ErrorHandlingMiddleware.Invoke(HttpContext context) in C:\Users\user\source\repos\Watchlist.API\Watchlist.API\Middleware\ErrorHandlingMiddleware.cs:line 21
+2025-09-19 16:39:20.506 +04:00 [ERR] HTTP GET /api/Watchlist/12 responded 500 in 109.3091 ms
+2025-09-19 16:39:46.434 +04:00 [ERR] Unhandled exception: Unable to resolve service for type 'IWatchlistRepository' while attempting to activate 'Watchlist.API.Controllers.WatchlistController'.
+System.InvalidOperationException: Unable to resolve service for type 'IWatchlistRepository' while attempting to activate 'Watchlist.API.Controllers.WatchlistController'.
+   at Microsoft.Extensions.DependencyInjection.ActivatorUtilities.ThrowHelperUnableToResolveService(Type type, Type requiredBy)
+   at lambda_method19(Closure, IServiceProvider, Object[])
+   at Microsoft.AspNetCore.Mvc.Controllers.ControllerFactoryProvider.<>c__DisplayClass6_0.<CreateControllerFactory>g__CreateController|0(ControllerContext controllerContext)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Watchlist.API.Middleware.ErrorHandlingMiddleware.Invoke(HttpContext context) in C:\Users\user\source\repos\Watchlist.API\Watchlist.API\Middleware\ErrorHandlingMiddleware.cs:line 21
+2025-09-19 16:39:46.435 +04:00 [ERR] HTTP GET /api/Watchlist/search responded 500 in 5.5493 ms
+2025-09-19 16:40:45.878 +04:00 [INF] HTTP GET /api/Watchlist/12 responded 401 in 19.5096 ms
+2025-09-19 16:41:47.852 +04:00 [ERR] Unhandled exception: The AuthorizationPolicy named: 'CanWriteWatchlist' was not found.
+System.InvalidOperationException: The AuthorizationPolicy named: 'CanWriteWatchlist' was not found.
+   at Microsoft.AspNetCore.Authorization.AuthorizationPolicy.CombineAsync(IAuthorizationPolicyProvider policyProvider, IEnumerable`1 authorizeData, IEnumerable`1 policies)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Watchlist.API.Middleware.ErrorHandlingMiddleware.Invoke(HttpContext context) in C:\Users\user\source\repos\Watchlist.API\Watchlist.API\Middleware\ErrorHandlingMiddleware.cs:line 21
+2025-09-19 16:41:47.869 +04:00 [ERR] HTTP POST /api/Watchlist responded 500 in 22.0302 ms
+2025-09-19 16:41:56.588 +04:00 [INF] HTTP GET /api/Watchlist/hello/12 responded 401 in 1.3370 ms
+2025-09-19 16:42:07.264 +04:00 [INF] HTTP GET /api/Watchlist/hello responded 401 in 1.1357 ms
+2025-09-19 16:51:26.992 +04:00 [INF] HTTP GET /api/Watchlist/12 responded 200 in 365.2612 ms

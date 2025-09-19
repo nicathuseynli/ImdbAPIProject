@@ -1,9 +1,8 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using Watchlist.API.Data;
-using Watchlist.API.Models;
-using Watchlist.API.Services;
-using static Watchlist.API.Contracts.ContractDto;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Watchlist.Application.DTOs;
+using Watchlist.Domain.Abstractions;
+using Watchlist.Domain.Entities;
 
 namespace Watchlist.API.Controllers
 {
@@ -11,74 +10,62 @@ namespace Watchlist.API.Controllers
     [Route("api/[controller]")]
     public class WatchlistController : ControllerBase
     {
-        private readonly WatchlistDbContext _db;
-        private readonly ITmdbClient _tmdb; 
+        private readonly IWatchlistRepository _repo;
+        private readonly ITmdbClient _tmdb;
 
-        public WatchlistController(WatchlistDbContext db, ITmdbClient tmdb)
+        public WatchlistController(IWatchlistRepository repo, ITmdbClient tmdb)
         {
-            _db = db;
+            _repo = repo;
             _tmdb = tmdb;
         }
 
-        [HttpGet("search")]//sorgu sonrasi list halinda filmi gosterir o ada uygun.API'a axtaris sorgusu gonderir
-        public async Task<ActionResult<IReadOnlyList<SearchResult>>> Search([FromQuery] string q, CancellationToken ct)
+        [HttpGet("{userId}")]
+        public async Task<IActionResult> GetUserWatchlist(string userId, CancellationToken ct)
         {
-            if (string.IsNullOrWhiteSpace(q)) return BadRequest("Query is required");
-            var items = await _tmdb.SearchAsync(q.Trim(), ct);
+            var items = await _repo.GetAllAsync(userId, ct);
             return Ok(items);
         }
 
-        [HttpPost]//Film elave olunabilir
-        public async Task<ActionResult<WatchlistItemResponse>> Add([FromBody] AddWatchlistItemRequest req, CancellationToken ct)
+        [HttpGet("{userId}/{id:int}")]
+        public async Task<IActionResult> GetById(string userId, int id, CancellationToken ct)
         {
-            if (!int.TryParse(req.ImdbId, out var movieId))
-                return BadRequest("For now, ImdbId should be the numeric TMDb movie id.");
-            //TMDb filmin melumatlarini cekir
-            var details = await _tmdb.GetMovieDetailsAsync(movieId, ct);
-            if (details is null) return NotFound("Movie not found on TMDb.");
-            //posterin linkinni duzeldir
-            var posterUrl = _tmdb.BuildPosterUrl(details.poster_path) ?? "";
+            var item = await _repo.GetAsync(id, userId, ct);
+            if (item == null) return NotFound();
+            return Ok(item);
+        }
 
+        [HttpPost]
+        public async Task<IActionResult> Add([FromBody] AddWatchlistItemRequest request, CancellationToken ct)
+        {
             var entity = new WatchlistItem
             {
-                UserId = req.UserId,
-                ImdbId = req.ImdbId,
-                Title = details.title,
-                PosterUrl = posterUrl,
+                UserId = request.UserId,
+                ImdbId = request.ImdbId,
+                Title = "temp-title",
+                PosterUrl = "",
                 IsWatched = false,
                 AddedDate = DateTime.UtcNow
             };
 
-            _db.WatchlistItems.Add(entity);
-            await _db.SaveChangesAsync(ct);
+            await _repo.AddAsync(entity, ct);
+            await _repo.SaveChangesAsync(ct);
 
-            return CreatedAtAction(nameof(GetAll), new { userId = req.UserId },
-                new WatchlistItemResponse(entity.Id, entity.UserId, entity.ImdbId, entity.Title, entity.PosterUrl, entity.IsWatched, entity.AddedDate));
+            return CreatedAtAction(nameof(GetById), new { userId = entity.UserId, id = entity.Id }, entity);
         }
 
-        [HttpGet("{userId}")]//izlenilen kinolari gormek
-        public async Task<ActionResult<IReadOnlyList<WatchlistItemResponse>>> GetAll([FromRoute] string userId, CancellationToken ct)
+        [HttpGet("search")]
+        public async Task<IActionResult> Search([FromQuery] string q, CancellationToken ct)
         {
-            //izlemesiyahisini istifadecinin id'ne gore cekir
-            var items = await _db.WatchlistItems.AsNoTracking()
-                .Where(w => w.UserId == userId)
-                .OrderByDescending(w => w.AddedDate)
-                .ToListAsync(ct);
-
-            return Ok(items.Select(w =>
-                new WatchlistItemResponse(w.Id, w.UserId, w.ImdbId, w.Title, w.PosterUrl, w.IsWatched, w.AddedDate))
-                .ToList());
+            var results = await _tmdb.SearchAsync(q, ct);
+            return Ok(results);
         }
 
-        [HttpPut("{id:int}/watched")]
-        public async Task<IActionResult> MarkWatched([FromRoute] int id, CancellationToken ct)
+        [HttpGet("movie/{id:int}")]
+        public async Task<IActionResult> GetMovieDetails(int id, CancellationToken ct)
         {
-            var item = await _db.WatchlistItems.FirstOrDefaultAsync(w => w.Id == id, ct);
-            if (item is null) return NotFound();
-            if (item.IsWatched) return NoContent();
-            item.IsWatched = true;
-            await _db.SaveChangesAsync(ct);
-            return NoContent();
+            var details = await _tmdb.GetMovieDetailsAsync(id, ct);
+            if (details == null) return NotFound();
+            return Ok(details);
         }
     }
 }

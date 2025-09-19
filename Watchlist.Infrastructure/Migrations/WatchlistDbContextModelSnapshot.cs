@@ -2,21 +2,18 @@
 using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
-using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 using Watchlist.API.Data;
 
 #nullable disable
 
-namespace Watchlist.API.Migrations
+namespace Watchlist.Infrastructure.Migrations
 {
     [DbContext(typeof(WatchlistDbContext))]
-    [Migration("20250813181546_Watchlist_lastupdates")]
-    partial class Watchlist_lastupdates
+    partial class WatchlistDbContextModelSnapshot : ModelSnapshot
     {
-        /// <inheritdoc />
-        protected override void BuildTargetModel(ModelBuilder modelBuilder)
+        protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
@@ -25,7 +22,7 @@ namespace Watchlist.API.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("Watchlist.API.Models.WatchlistItem", b =>
+            modelBuilder.Entity("Watchlist.Domain.Entities.WatchlistItem", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()

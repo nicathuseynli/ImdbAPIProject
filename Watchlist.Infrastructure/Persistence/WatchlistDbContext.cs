@@ -1,5 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Watchlist.API.Models;
+using Watchlist.Domain.Entities;
 
 namespace Watchlist.API.Data
 {
@@ -26,11 +26,11 @@ namespace Watchlist.API.Data
                 e.Property(w => w.Rating); 
                 e.Property(w => w.IsWatched).HasDefaultValue(false);
                 e.Property(w => w.AddedDate)
-                    .HasDefaultValueSql("NOW()") //tarix avtomatik saxlanilir
+                    .HasDefaultValueSql("NOW()") 
                     .ValueGeneratedOnAdd();
                 e.Property(w => w.LastOfferedAt);
 
-                e.HasIndex(w => new { w.UserId, w.ImdbId }).IsUnique(); // eyni userin eyni filmi yaranmasinin qarsini alir
+                e.HasIndex(w => new { w.UserId, w.ImdbId }).IsUnique(); 
             });
         }
     }

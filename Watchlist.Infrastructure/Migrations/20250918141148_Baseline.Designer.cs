@@ -9,11 +9,11 @@ using Watchlist.API.Data;
 
 #nullable disable
 
-namespace Watchlist.API.Migrations
+namespace Watchlist.Infrastructure.Migrations
 {
     [DbContext(typeof(WatchlistDbContext))]
-    [Migration("20250811175629_Watchlist_updates")]
-    partial class Watchlist_updates
+    [Migration("20250918141148_Baseline")]
+    partial class Baseline
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -25,7 +25,7 @@ namespace Watchlist.API.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("Watchlist.API.Models.WatchlistItem", b =>
+            modelBuilder.Entity("Watchlist.Domain.Entities.WatchlistItem", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -35,7 +35,7 @@ namespace Watchlist.API.Migrations
 
                     b.Property<DateTime?>("AddedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("timestamp without time zone")
+                        .HasColumnType("timestamp with time zone")
                         .HasDefaultValueSql("NOW()");
 
                     b.Property<string>("ImdbId")
@@ -48,7 +48,7 @@ namespace Watchlist.API.Migrations
                         .HasDefaultValue(false);
 
                     b.Property<DateTime?>("LastOfferedAt")
-                        .HasColumnType("timestamp without time zone");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("PosterUrl")
                         .IsRequired()
